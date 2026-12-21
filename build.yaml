@@ -15,14 +15,27 @@
 include:
   - board: nice_nano//zmk
     shield: temper_left
+    artifact-name: temper_left_peripheral
+    cmake-args: >-
+      -DCONFIG_ZMK_SPLIT=y
+      -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+
+  - board: nice_nano//zmk
+    shield: temper_right
+    artifact-name: temper_right_peripheral
+    cmake-args: >-
+      -DCONFIG_ZMK_SPLIT=y
+      -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+
+  - board: xiao_ble//zmk
+    shield: temper_dongle
+    artifact-name: temper_dongle
     snippet: studio-rpc-usb-uart
     cmake-args: >-
       -DCONFIG_ZMK_STUDIO=y
       -DCONFIG_ZMK_STUDIO_TRANSPORT_BLE=y
       -DCONFIG_ZMK_STUDIO_RPC_TX_BUF_SIZE=4096
 
-  - board: nice_nano//zmk
-    shield: temper_right
-
-  - board: nice_nano//zmk
+  - board: xiao_ble//zmk
     shield: settings_reset
+    artifact-name: settings_reset_xiao_ble
