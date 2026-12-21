@@ -10,6 +10,18 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
+#define THUMB_KEYS 30 31 32 33 34 35
+
+#define LEFT_KEYS  0 1 2 3 4 \
+                   10 11 12 13 14 \
+                   20 21 22 23 24 \
+                   THUMB_KEYS
+
+#define RIGHT_KEYS 5 6 7 8 9 \
+                   15 16 17 18 19 \
+                   25 26 27 28 29 \
+                   THUMB_KEYS
+
 &mt {
     tapping-term-ms = <230>;
     quick-tap-ms = <130>;
@@ -53,6 +65,35 @@
             #binding-cells = <0>;
             bindings = <&kp TAB>, <&kp DELETE>;
         };
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+
+            flavor = "balanced";
+            tapping-term-ms = <250>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <130>;
+
+            bindings = <&kp>, <&kp>;
+
+            hold-trigger-key-positions = <RIGHT_KEYS>;
+            hold-trigger-on-release;
+        };
+
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+
+            flavor = "balanced";
+            tapping-term-ms = <250>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <130>;
+
+            bindings = <&kp>, <&kp>;
+
+            hold-trigger-key-positions = <LEFT_KEYS>;
+            hold-trigger-on-release;
+        };
     };
 
     keymap {
@@ -62,7 +103,7 @@
             display-name = "BASE";
             bindings = <
 &kp Q       &kp W       &kp E            &kp R         &kp T      &kp Y      &kp U         &kp I        &kp O       &kp P
-&mt LALT A  &mt LGUI S  &mt LCTRL D      &mt LSHIFT F  &kp G      &kp H      &mt LSHIFT J  &mt LCTRL K  &mt LGUI L  &mt LALT SEMI
+&hml LALT A  &hml LGUI S  &hml LCTRL D      &hml LSHIFT F  &kp G      &kp H      &hmr LSHIFT J  &hmr LCTRL K  &hmr LGUI L  &hmr LALT SEMI
 &kp Z       &kp X       &kp C            &kp V         &kp B      &kp N      &kp M         &kp COMMA    &kp DOT     &kp SLASH
                         &copy_paste_win  &lt 3 ESC     &kp ENTER  &kp SPACE  &lt 2 BSPC    &tab_delete
             >;
@@ -72,7 +113,7 @@
             display-name = "MAC";
             bindings = <
 &trans       &trans      &trans           &trans        &trans  &trans  &trans        &trans      &trans      &trans
-&mt LCTRL A  &mt LALT S  &mt LGUI D       &mt LSHIFT F  &trans  &trans  &mt LSHIFT J  &mt LGUI K  &mt LALT L  &mt LCTRL SEMI
+&hml LCTRL A  &hml LALT S  &hml LGUI D       &hml LSHIFT F  &trans  &trans  &hmr LSHIFT J  &hmr LGUI K  &hmr LALT L  &hmr LCTRL SEMI
 &trans       &trans      &trans           &trans        &trans  &trans  &trans        &trans      &trans      &trans
                          &copy_paste_mac  &trans        &trans  &trans  &trans        &trans
             >;
