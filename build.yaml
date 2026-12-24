@@ -55,3 +55,11 @@ include:
   - board: nice_nano//zmk
     shield: settings_reset
     artifact-name: settings_reset_nice_nano
+
+  - board: nice_nano//zmk
+    shield: temper_right
+    artifact-name: temper_right_debug
+    snippet: zmk-usb-logging
+    cmake-args: >-
+      -DCONFIG_ZMK_SPLIT=y
+      -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
