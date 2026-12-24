@@ -24,14 +24,14 @@
 
 &mt {
     tapping-term-ms = <230>;
-    quick-tap-ms = <130>;
+    quick-tap-ms = <180>;
     require-prior-idle-ms = <135>;
     flavor = "tap-preferred";
 };
 
 &lt {
     tapping-term-ms = <230>;
-    quick-tap-ms = <130>;
+    quick-tap-ms = <180>;
     flavor = "tap-preferred";
 };
 
