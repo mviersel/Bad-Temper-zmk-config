@@ -77,7 +77,6 @@
             bindings = <&kp>, <&kp>;
 
             hold-trigger-key-positions = <RIGHT_KEYS>;
-            hold-trigger-on-release;
         };
 
         hmr: home_row_mod_right {
@@ -92,7 +91,6 @@
             bindings = <&kp>, <&kp>;
 
             hold-trigger-key-positions = <LEFT_KEYS>;
-            hold-trigger-on-release;
         };
     };
 
